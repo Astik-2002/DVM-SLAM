@@ -48,14 +48,11 @@ OrbSlam3Wrapper::OrbSlam3Wrapper(string node_name, ORB_SLAM3::System::eSensor se
   agentId = this->get_parameter("agentId").as_int();
 
   this->declare_parameter("config",
-    "/home/joshuabird/Desktop/Parallels\ Shared\ Folders/"
-    "ubuntuSharedFolder/part_II_project/src/webots_sim/"
-    "worlds/webots.yaml");
+    "/opt/root_ws/part_II_project/src/webots_sim/worlds/webots.yaml");
   settings_file = this->get_parameter("config").as_string();
 
   this->declare_parameter("vocFile",
-    "/home/joshuabird/Desktop/Parallels\ Shared\ Folders/ubuntuSharedFolder/part_II_project/src/slam_system/"
-    "orb_slam3/Vocabulary/ORBvoc.txt");
+    "/opt/root_ws/part_II_project/src/slam_system/orb_slam3/Vocabulary/ORBvoc.txt");
   voc_file = this->get_parameter("vocFile").as_string();
 
   this->declare_parameter("useViewer", true);
@@ -817,7 +814,8 @@ void OrbSlam3Wrapper::updateMapScale() {
     return;
   }
 
-  RCLCPP_INFO(this->get_logger(), "Attempting to update map scale...");
+  // RCLCPP_INFO(this->get_logger(), "Attempting to update map scale...");
+  RCLCPP_INFO(this->get_logger(), "Agent %d: Attempting to update map scale...", agentId);
 
   uint lowestConnectedPeerAgentId = connectedPeers.begin()->first;
   Peer* lowestConnectedPeer = connectedPeers[lowestConnectedPeerAgentId];

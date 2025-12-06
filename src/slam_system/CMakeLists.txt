@@ -45,9 +45,13 @@ include_directories(
   ${Pangolin_INCLUDE_DIRS}
 )
 
-add_library(orb_slam3_wrapper src/orb_slam3_wrapper.cpp src/peer.cpp src/publish_ros_viz_topics.cpp)
+add_library(orb_slam3_wrapper src/orb_slam3_wrapper.cpp src/peer.cpp src/publish_ros_viz_topics.cpp src/backward.cpp)
 ament_target_dependencies(orb_slam3_wrapper rclcpp cv_bridge OpenCV geometry_msgs visualization_msgs nav_msgs tf2_ros image_transport interfaces)
 target_link_libraries(orb_slam3_wrapper ORB_SLAM3 DBoW2)
+
+add_library(orb_slam3_mono_imu src/orb_slam3_mono_imu.cpp src/peer.cpp src/publish_ros_viz_topics.cpp src/backward.cpp)
+ament_target_dependencies(orb_slam3_mono_imu rclcpp cv_bridge OpenCV geometry_msgs visualization_msgs nav_msgs tf2_ros image_transport interfaces)
+target_link_libraries(orb_slam3_mono_imu ORB_SLAM3 DBoW2)
 
 add_executable(ros_mono src/ros_mono.cpp)
 ament_target_dependencies(ros_mono rclcpp cv_bridge OpenCV rclcpp cv_bridge OpenCV geometry_msgs visualization_msgs nav_msgs tf2_ros image_transport)
@@ -55,15 +59,22 @@ target_link_libraries(ros_mono ORB_SLAM3 DBoW2 orb_slam3_wrapper)
 install(TARGETS ros_mono
   DESTINATION lib/${PROJECT_NAME})
 
+add_executable(ros_mono_imu src/ros_mono_imu.cpp)
+ament_target_dependencies(ros_mono_imu rclcpp cv_bridge OpenCV rclcpp cv_bridge OpenCV geometry_msgs visualization_msgs nav_msgs tf2_ros image_transport)
+target_link_libraries(ros_mono_imu ORB_SLAM3 DBoW2 orb_slam3_mono_imu)
+install(TARGETS ros_mono_imu
+DESTINATION lib/${PROJECT_NAME})
+
+add_executable(ros_mono_imu2 src/ros_mono_imu2.cpp)
+ament_target_dependencies(ros_mono_imu2 rclcpp cv_bridge OpenCV rclcpp cv_bridge OpenCV geometry_msgs visualization_msgs nav_msgs tf2_ros image_transport)
+target_link_libraries(ros_mono_imu2 ORB_SLAM3 DBoW2 orb_slam3_mono_imu)
+install(TARGETS ros_mono_imu2
+DESTINATION lib/${PROJECT_NAME})
+
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
-  # the following line skips the linter which checks for copyrights
-  # comment the line when a copyright and license is added to all source files
   set(ament_cmake_copyright_FOUND TRUE)
-  # the following line skips cpplint (only works in a git repo)
-  # comment the line when this package is in a git repo and when
-  # a copyright and license is added to all source files
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()

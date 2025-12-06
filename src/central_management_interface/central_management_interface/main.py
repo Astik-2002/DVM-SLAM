@@ -15,8 +15,8 @@ import numpy as np
 import cv2 as cv
 import subprocess
 from pathlib import Path
-
-
+import os
+os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 class Ros2BagAPI():
     def __init__(self, recording_topics=None):
         self.recording_topics = recording_topics

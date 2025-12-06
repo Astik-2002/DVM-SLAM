@@ -8,30 +8,23 @@ from webots_ros2_driver.webots_controller import WebotsController
 
 def generate_launch_description():
     package_dir = get_package_share_directory('webots_sim')
-    robot1_description_path = os.path.join(
-        package_dir, 'resource', 'robot1.urdf')
-    robot2_description_path = os.path.join(
-        package_dir, 'resource', 'robot2.urdf')
+    robot1_description_path = os.path.join(package_dir, 'resource', 'robot1.urdf')
+    robot2_description_path = os.path.join(package_dir, 'resource', 'robot2.urdf')
 
+    # Webots launcher — no simulation_server_ip in new API
     webots = WebotsLauncher(
         world=os.path.join(package_dir, 'worlds', 'complete_apartment.wbt'),
-        simulation_server_ip="10.211.55.2",
     )
 
+    # Robot drivers — no ip_address argument in new API
     robot1_driver = WebotsController(
         robot_name='robot1',
-        parameters=[
-            {'robot_description': robot1_description_path},
-        ],
-        ip_address="10.211.55.2"
+        parameters=[{'robot_description': robot1_description_path}],
     )
 
     robot2_driver = WebotsController(
         robot_name='robot2',
-        parameters=[
-            {'robot_description': robot2_description_path},
-        ],
-        ip_address="10.211.55.2"
+        parameters=[{'robot_description': robot2_description_path}],
     )
 
     return LaunchDescription([

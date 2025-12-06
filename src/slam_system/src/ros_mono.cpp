@@ -18,13 +18,15 @@ public:
   OrbSlam3Mono()
     : OrbSlam3Wrapper("orb_slam3_mono", ORB_SLAM3::System::MONOCULAR) {
 
-    this->declare_parameter("imageTopic", "robot" + to_string(agentId) + "/camera/image_color");
+    // this->declare_parameter("imageTopic", "robot" + to_string(agentId) + "/camera/image_color");
+    this->declare_parameter("imageTopic", "/camera/camera/color/image_raw");
+
     string imageTopic = this->get_parameter("imageTopic").as_string();
 
     this->declare_parameter("reliableImageTransport", true);
     bool reliableImageTransport = this->get_parameter("reliableImageTransport").as_bool();
 
-    this->declare_parameter("compressedImage", true);
+    this->declare_parameter("compressedImage", false);
     bool compressedImage = this->get_parameter("compressedImage").as_bool();
 
     image_subscriber_thread = std::thread([this, imageTopic, reliableImageTransport, compressedImage]() {
